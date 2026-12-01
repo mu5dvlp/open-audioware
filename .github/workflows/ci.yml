@@ -72,7 +72,7 @@ jobs:
           # llvm-tools-preview は cargo-llvm-cov(カバレッジ計測)が要求する。
           components: rustfmt, clippy, llvm-tools-preview
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: cargo fmt --check
         run: cargo fmt --all -- --check
@@ -81,7 +81,7 @@ jobs:
         run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
       - name: cargo deny check
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
 
       # 使っていない依存の検査(cargo-machete)。版(CARGO_MACHETE_VERSION)は Makefile
       # 1箇所だけで固定し、無ければ `make cargo-machete` 自身が導入する(cargo-fuzz /
@@ -130,7 +130,7 @@ jobs:
       # 📌 3秒で終わるのでコーヒー基準を壊さない。Makefile と二重に書かないため
       # `make csharp-check` を呼ぶ(既定分岐と UNITY_IOS 分岐の両方を見る)。
       - name: Setup .NET (C# ラッパのコンパイル検査用)
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '8.0.x'
 
@@ -173,7 +173,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           # stable の lint-test とは別のツールチェーン・別の成果物なのでキャッシュを分ける。
           key: miri
@@ -200,7 +200,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: fuzz
           workspaces: fuzz
@@ -229,7 +229,7 @@ jobs:
             x86_64-apple-darwin
             aarch64-apple-ios
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: make build-macos
         run: make build-macos
@@ -262,7 +262,7 @@ jobs:
         with:
           targets: aarch64-linux-android
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Setup Android NDK
         id: setup-ndk
